@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#11111f" />
+  <title>Flohmarkt Kasse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Mobile Dashboard</p>
+        <h1>Flohmarkt Kasse</h1>
+      </div>
+      <button class="icon-btn" id="exportJsonBtn" title="Backup herunterladen">⬇</button>
+    </header>
+
+    <main>
+      <section class="hero-card glow">
+        <div class="hero-label">Aktueller Kassenbestand</div>
+        <div class="cash" id="cashBalance">CHF 0.00</div>
+        <div class="mini-grid">
+          <div><span>Tagesumsatz</span><strong id="dailyRevenue">CHF 0.00</strong></div>
+          <div><span>Verkäufe</span><strong id="salesCount">0</strong></div>
+          <div><span>Ø Verkauf</span><strong id="avgSale">CHF 0.00</strong></div>
+        </div>
+      </section>
+
+      <section class="stats-grid" id="categoryCards"></section>
+
+      <section class="card">
+        <div class="section-title">
+          <h2>Verkauf erfassen</h2>
+          <span>Schnell & einfach</span>
+        </div>
+        <form id="saleForm" class="form-grid">
+          <input type="hidden" id="editSaleId" />
+          <label>Betrag in CHF
+            <input id="amount" type="number" inputmode="decimal" min="0" step="0.05" placeholder="z.B. 10" required />
+          </label>
+          <div class="quick-buttons" aria-label="Schnelle Beträge">
+            <button type="button" data-add="1">+1</button>
+            <button type="button" data-add="2">+2</button>
+            <button type="button" data-add="5">+5</button>
+            <button type="button" data-add="10">+10</button>
+            <button type="button" data-add="20">+20</button>
+            <button type="button" data-add="50">+50</button>
+          </div>
+          <label>Kategorie
+            <select id="category" required>
+              <option>Kleider</option>
+              <option>Accessoires</option>
+              <option>Schmuck</option>
+              <option>Krimskrams</option>
+            </select>
+          </label>
+          <label>Beschreibung optional
+            <input id="description" type="text" placeholder="z.B. Jacke, Ring, Deko..." />
+          </label>
+          <button class="primary-btn" type="submit" id="saveSaleBtn">Verkauf hinzufügen</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="section-title"><h2>Kasse verwalten</h2><span>Start, Einlagen, Entnahmen</span></div>
+        <div class="form-grid compact">
+          <label>Startbestand
+            <input id="startCash" type="number" inputmode="decimal" step="0.05" min="0" />
+          </label>
+          <button class="secondary-btn" id="saveStartCash">Startbestand speichern</button>
+          <label>Einlage hinzufügen
+            <input id="depositAmount" type="number" inputmode="decimal" step="0.05" min="0" placeholder="Betrag" />
+          </label>
+          <button class="secondary-btn" id="addDeposit">Einlage hinzufügen</button>
+          <label>Entnahme hinzufügen
+            <input id="withdrawAmount" type="number" inputmode="decimal" step="0.05" min="0" placeholder="Betrag" />
+          </label>
+          <button class="danger-soft-btn" id="addWithdraw">Entnahme hinzufügen</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title"><h2>Kassensturz</h2><span>Soll vs. Ist</span></div>
+        <div class="audit-box">
+          <label>Tatsächliches Bargeld
+            <input id="actualCash" type="number" inputmode="decimal" step="0.05" min="0" placeholder="Ist-Kasse" />
+          </label>
+          <div class="difference" id="cashDifference">Differenz: CHF 0.00</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title"><h2>Statistik</h2><span>Heute</span></div>
+        <div class="list-stats" id="statistics"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-title"><h2>Verkaufsliste</h2><span id="salesListHint">0 Einträge</span></div>
+        <div class="sales-list" id="salesList"></div>
+      </section>
+
+      <section class="card danger-zone">
+        <div class="section-title"><h2>Daten</h2><span>Export & Backup</span></div>
+        <div class="data-actions">
+          <button class="secondary-btn" id="exportCsvBtn">CSV exportieren</button>
+          <button class="secondary-btn" id="downloadJsonBtn">JSON Backup</button>
+          <label class="import-label">JSON importieren
+            <input id="importJson" type="file" accept="application/json" />
+          </label>
+          <button class="danger-btn" id="resetBtn">Alles zurücksetzen</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <button class="sticky-add" id="stickyAdd">+ Verkauf</button>
+  <script src="script.js"></script>
+</body>
+</html>
